@@ -20,11 +20,13 @@
   --ink-on: #FFFFFF;   /* trait des icônes */
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-  color-scheme: light dark;
+  color-scheme: light;
 }
 
+/* Mode sombre : réglage du système, ou thème forcé via data-theme */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --bg: #000000;
     --card: #1C1C1E;
     --card2: #2C2C2E;
@@ -44,6 +46,27 @@
     --ink: #FFFFFF;
     --ink-on: #000000;
   }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --card: #1C1C1E;
+  --card2: #2C2C2E;
+  --text: #FFFFFF;
+  --text2: #98989F;
+  --text3: #636366;
+  --sep: rgba(84, 84, 88, 0.6);
+  --fill: rgba(120, 120, 128, 0.24);
+  --fill2: rgba(120, 120, 128, 0.36);
+  --accent: #FF6A55;
+  --red: #FF453A;    --red-bg: rgba(255, 69, 58, 0.2);
+  --orange: #FF9F0A; --orange-bg: rgba(255, 159, 10, 0.2);
+  --yellow: #FFD60A; --yellow-bg: rgba(255, 214, 10, 0.16);
+  --green: #30D158;  --green-bg: rgba(48, 209, 88, 0.16);
+  --switch-on: #30D158;
+  --shadow: none;
+  --ink: #FFFFFF;
+  --ink-on: #000000;
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }

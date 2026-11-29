@@ -854,7 +854,7 @@ function openSettings() {
 /* ---------- Bannière d'installation ---------- */
 function renderInstallBanner() {
   const el = $('#install-banner');
-  if (!IS_IOS || IS_STANDALONE || lsGet('installDismissed')) { el.hidden = true; return; }
+  if (!IS_IOS || IS_STANDALONE || window.ECHEANCE_PREVIEW || lsGet('installDismissed')) { el.hidden = true; return; }
   el.hidden = false;
   el.innerHTML = `
     <strong>Installe Échéance sur ton iPhone</strong>
