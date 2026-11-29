@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#FF2D55"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF7A3D"/>
+      <stop offset="1" stop-color="#FF2D55"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <!-- Anneaux -->
+  <rect x="178" y="102" width="34" height="74" rx="17" fill="#fff"/>
+  <rect x="300" y="102" width="34" height="74" rx="17" fill="#fff"/>
+  <!-- Page du calendrier -->
+  <rect x="116" y="138" width="280" height="262" rx="48" fill="#fff"/>
+  <rect x="116" y="138" width="280" height="262" rx="48" fill="none"/>
+  <rect x="178" y="128" width="34" height="40" rx="17" fill="#FFE1DA"/>
+  <rect x="300" y="128" width="34" height="40" rx="17" fill="#FFE1DA"/>
+  <line x1="150" y1="210" x2="362" y2="210" stroke="#FFD3CB" stroke-width="10" stroke-linecap="round"/>
+  <!-- Coche -->
+  <path d="M190 300 L238 346 L326 254" fill="none" stroke="url(#ink)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
