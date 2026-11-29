@@ -7,14 +7,41 @@
 
 /* ---------- Données de référence ---------- */
 const CATEGORIES = {
-  papiers:     { label: 'Papiers',     emoji: '🪪', color: '#5E5CE6' },
-  abonnements: { label: 'Abonnements', emoji: '💳', color: '#FF375F' },
-  garanties:   { label: 'Garanties',   emoji: '🧾', color: '#FF9F0A' },
-  vehicule:    { label: 'Véhicule',    emoji: '🚗', color: '#0A84FF' },
-  sante:       { label: 'Santé',       emoji: '🩺', color: '#30D158' },
-  maison:      { label: 'Maison',      emoji: '🏠', color: '#BF5AF2' },
-  autre:       { label: 'Autre',       emoji: '📌', color: '#8E8E93' },
+  papiers:     { label: 'Papiers' },
+  abonnements: { label: 'Abonnements' },
+  garanties:   { label: 'Garanties' },
+  vehicule:    { label: 'Véhicule' },
+  sante:       { label: 'Santé' },
+  maison:      { label: 'Maison' },
+  autre:       { label: 'Autre' },
 };
+
+/* ---------- Icônes (traits noir et blanc, 24×24) ---------- */
+const ICONS = {
+  papiers: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.7-1.3 1.8-2 3-2s2.3.7 3 2M14.5 10h4M14.5 13.5h3"/>',
+  abonnements: '<path d="M20 12a8 8 0 0 1-14.3 4.9M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18.5 3v4.2h-4.2M5.5 21v-4.2h4.2"/>',
+  garanties: '<path d="M12 3l7 3v5.5c0 4.3-2.9 7.9-7 9.5-4.1-1.6-7-5.2-7-9.5V6z"/><path class="tick" d="M9 12.2l2.1 2.1L15.2 10"/>',
+  vehicule: '<path d="M5 11l1.5-4a2 2 0 0 1 1.9-1.3h7.2a2 2 0 0 1 1.9 1.3L19 11"/><rect x="3" y="11" width="18" height="6" rx="2"/><path d="M6.5 17v2.5M17.5 17v2.5"/><circle cx="7.5" cy="14" r=".7" fill="currentColor"/><circle cx="16.5" cy="14" r=".7" fill="currentColor"/>',
+  sante: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"/><path d="M7.5 12h2.2l1.2-2 2 4 1.2-2h2.4"/>',
+  maison: '<path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M6 9.8V20h12V9.8"/><path d="M10 20v-5.5h4V20"/>',
+  autre: '<path d="M7 3.5h10a1 1 0 0 1 1 1V21l-6-4-6 4V4.5a1 1 0 0 1 1-1z"/>',
+  calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8 13.5h2M14 13.5h2M8 17h2"/>',
+  renew: '<path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4.5h-4.5"/>',
+  edit: '<path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+  trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+  camera: '<path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>',
+  upload: '<path d="M12 15V4M7.5 8.5L12 4l4.5 4.5"/><path d="M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/>',
+  download: '<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/>',
+  lock: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
+  bell: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+  bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+  hourglass: '<path d="M6.5 3h11M6.5 21h11"/><path d="M7.5 3v2.5c0 2.2 1.8 3.6 4.5 6.5 2.7-2.9 4.5-4.3 4.5-6.5V3M7.5 21v-2.5c0-2.2 1.8-3.6 4.5-6.5 2.7 2.9 4.5 4.3 4.5 6.5V21"/><path d="M9.6 19.6h4.8L12 17.2z" fill="currentColor"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+};
+const icon = (name, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ICONS.autre}</svg>`;
+const catIcon = (cat, cls = '') => `<span class="ico ${cls}" data-cat="${CATEGORIES[cat] ? cat : 'autre'}" aria-hidden="true">${icon(CATEGORIES[cat] ? cat : 'autre')}</span>`;
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // n/u : durée par défaut (d = jours, m = mois, y = ans)
 const TEMPLATES = [
@@ -164,7 +191,7 @@ const DB = (() => {
 })();
 
 /* ---------- État ---------- */
-const state = { items: [], filter: 'all', query: '' };
+const state = { items: [], filter: 'all', query: '', flashId: null };
 const objectURLs = new Set();
 function objURL(blob) { const u = URL.createObjectURL(blob); objectURLs.add(u); return u; }
 function revokeAll() { objectURLs.forEach(u => URL.revokeObjectURL(u)); objectURLs.clear(); }
@@ -175,7 +202,8 @@ async function loadItems() {
 async function saveItem(it) {
   await DB.put(it);
   const i = state.items.findIndex(x => x.id === it.id);
-  if (i >= 0) state.items[i] = it; else state.items.push(it);
+  if (i >= 0) state.items[i] = it;
+  else { state.items.push(it); state.flashId = it.id; }
   render();
 }
 async function removeItem(id) {
@@ -186,18 +214,35 @@ async function removeItem(id) {
 }
 
 /* ---------- Rendu principal ---------- */
-function render() {
+function render(opts = {}) {
   $('#today').textContent = DAY_FMT.format(new Date());
-  renderSummary();
+  renderSummary(opts.animate);
   renderChips();
-  renderList();
+  renderList(opts.animate);
   updateBadge();
 }
 
-function renderSummary() {
+// Fait défiler un nombre de son ancienne valeur vers la nouvelle.
+function countUp(el, from, to, fmt) {
+  if (REDUCED || from === to) { el.textContent = fmt(to); return; }
+  const t0 = performance.now();
+  const dur = 750;
+  const step = now => {
+    const k = Math.min(1, (now - t0) / dur);
+    const e = 1 - Math.pow(1 - k, 3);
+    el.textContent = fmt(from + (to - from) * e);
+    if (k < 1) requestAnimationFrame(step);
+  };
+  el.textContent = fmt(from);
+  requestAnimationFrame(step);
+}
+const prevStats = { todo: 0, yearly: 0 };
+
+function renderSummary(animate) {
   const el = $('#summary');
   const items = state.items;
-  if (!items.length) { el.hidden = true; return; }
+  el.classList.toggle('anim', !!animate);
+  if (!items.length) { el.hidden = true; prevStats.todo = 0; prevStats.yearly = 0; return; }
   el.hidden = false;
   const expired = items.filter(i => daysUntil(i.due) < 0).length;
   const soon = items.filter(i => { const d = daysUntil(i.due); return d >= 0 && d <= 30; }).length;
@@ -208,8 +253,16 @@ function renderSummary() {
     ? 'Tout est à jour pour les 30 prochains jours'
     : `à traiter sous 30 jours${expired ? ` · dont ${expired} en retard` : ''}`;
   el.innerHTML = `
-    <div class="stat ${cls}"><b>${todo === 0 ? '✓' : todo}</b><span>${todoText}</span></div>
-    <div class="stat"><b>${yearly ? MONEY0.format(yearly) : '—'}</b><span>${yearly ? 'de frais récurrents par an' : 'Ajoute un prix à tes abonnements pour voir le total'}</span></div>`;
+    <div class="stat ${cls}" style="--i:0"><b id="stat-todo"></b><span>${todoText}</span></div>
+    <div class="stat" style="--i:1"><b id="stat-year"></b><span>${yearly ? 'de frais récurrents par an' : 'Ajoute un prix à tes abonnements pour voir le total'}</span></div>`;
+  const bTodo = $('#stat-todo', el);
+  const bYear = $('#stat-year', el);
+  if (todo === 0) bTodo.innerHTML = icon('check', 'draw');
+  else countUp(bTodo, animate ? 0 : prevStats.todo, todo, v => String(Math.round(v)));
+  if (yearly) countUp(bYear, animate ? 0 : prevStats.yearly, yearly, v => MONEY0.format(v));
+  else bYear.textContent = '—';
+  prevStats.todo = todo;
+  prevStats.yearly = yearly;
 }
 
 function renderChips() {
@@ -221,7 +274,7 @@ function renderChips() {
   if (cats.length < 2) { el.hidden = true; el.innerHTML = ''; return; }
   el.hidden = false;
   el.innerHTML = [`<button class="chip" data-cat="all" aria-pressed="${state.filter === 'all'}">Tout<small>${state.items.length}</small></button>`]
-    .concat(cats.map(c => `<button class="chip" data-cat="${c}" aria-pressed="${state.filter === c}">${CATEGORIES[c].emoji} ${CATEGORIES[c].label}<small>${counts[c]}</small></button>`))
+    .concat(cats.map(c => `<button class="chip" data-cat="${c}" aria-pressed="${state.filter === c}">${icon(c)}${CATEGORIES[c].label}<small>${counts[c]}</small></button>`))
     .join('');
 }
 
@@ -234,29 +287,32 @@ const GROUPS = [
   { key: 'later', label: 'Plus tard', test: () => true },
 ];
 
-function rowHTML(it) {
-  const cat = CATEGORIES[it.cat] || CATEGORIES.autre;
+function rowHTML(it, i) {
   const d = daysUntil(it.due);
   const sub = [fmtDate(it.due), priceLabel(it)].filter(Boolean).join(' · ');
-  return `<button class="row" data-id="${esc(it.id)}">
-    <span class="ico" style="--c:${cat.color}" aria-hidden="true">${cat.emoji}</span>
+  const flash = it.id === state.flashId;
+  return `<button class="row${flash ? ' flash' : ''}" data-id="${esc(it.id)}" style="--i:${i}">
+    ${catIcon(it.cat, flash ? 'play' : '')}
     <span class="row-main"><span class="row-title">${esc(it.title)}</span><span class="row-sub">${esc(sub)}</span></span>
     <span class="pill s-${status(d)}">${relShort(it)}</span>
   </button>`;
 }
 
-function renderList() {
+function renderList(animate) {
   const el = $('#list');
   const search = $('#search').closest('.search');
+  el.classList.toggle('anim', !!animate);
+  $('#add-btn').classList.toggle('glow', !state.items.length);
   if (!state.items.length) {
     search.hidden = true;
+    el.classList.add('anim');
     el.innerHTML = `
       <div class="empty">
-        <div class="big">⏳</div>
+        <div class="big hg">${icon('hourglass')}</div>
         <h2>Plus rien n'expire en douce</h2>
         <p>Papiers, essais gratuits, garanties, contrôle technique… Ajoute tes dates une fois, Échéance te prévient à temps.</p>
         <div class="quick">
-          ${['passeport', 'essai', 'garantie', 'ct'].map(tplButton).join('')}
+          ${['passeport', 'essai', 'garantie', 'ct'].map((id, i) => tplButton(id, i + 3)).join('')}
         </div>
         <button class="link-btn" data-act="all-templates">Voir tous les modèles</button>
       </div>`;
@@ -270,7 +326,7 @@ function renderList() {
     .sort((a, b) => a.due.localeCompare(b.due) || a.title.localeCompare(b.title, 'fr'));
 
   if (!items.length) {
-    el.innerHTML = `<div class="empty"><div class="big">🔍</div><h2>Aucun résultat</h2><p>Essaie un autre mot ou une autre catégorie.</p></div>`;
+    el.innerHTML = `<div class="empty"><div class="big">${icon('search')}</div><h2>Aucun résultat</h2><p>Essaie un autre mot ou une autre catégorie.</p></div>`;
     return;
   }
   const buckets = GROUPS.map(g => ({ ...g, items: [] }));
@@ -278,16 +334,22 @@ function renderList() {
     const d = daysUntil(it.due);
     buckets.find(b => b.test(d)).items.push(it);
   }
+  let n = 0; // index global pour l'apparition en cascade
   el.innerHTML = buckets.filter(b => b.items.length).map(b => `
-    <h2 class="section-title ${b.key === 'expired' ? 'expired' : ''}"><span>${b.label}</span><span>${b.items.length}</span></h2>
-    <div class="list">${b.items.map(rowHTML).join('')}</div>`).join('');
+    <h2 class="section-title ${b.key === 'expired' ? 'expired' : ''}" style="--i:${n++}"><span>${b.label}</span><span>${b.items.length}</span></h2>
+    <div class="list">${b.items.map(it => rowHTML(it, n++)).join('')}</div>`).join('');
+
+  if (state.flashId) {
+    const row = el.querySelector('.row.flash');
+    state.flashId = null;
+    if (row) setTimeout(() => row.scrollIntoView({ block: 'center', behavior: REDUCED ? 'auto' : 'smooth' }), 340);
+  }
 }
 
-function tplButton(id) {
+function tplButton(id, i = 0) {
   const t = TPL[id];
-  const cat = CATEGORIES[t.cat];
-  return `<button class="tpl" data-tpl="${t.id}">
-    <span class="ico" style="--c:${cat.color}" aria-hidden="true">${cat.emoji}</span>
+  return `<button class="tpl" data-tpl="${t.id}" style="--i:${i}">
+    ${catIcon(t.cat)}
     <span class="t">${esc(t.title)}<small>${durLabel(t.n, t.u)}</small></span>
   </button>`;
 }
@@ -329,10 +391,11 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheetRoot.
 
 /* ---------- Choix d'un modèle ---------- */
 function openTemplates() {
+  let n = 0;
   const byCat = Object.keys(CATEGORIES).map(c => {
     const list = TEMPLATES.filter(t => t.cat === c);
     if (!list.length) return '';
-    return `<h3 class="cat-title">${CATEGORIES[c].label}</h3><div class="tpl-grid">${list.map(t => tplButton(t.id)).join('')}</div>`;
+    return `<h3 class="cat-title">${CATEGORIES[c].label}</h3><div class="tpl-grid">${list.map(t => tplButton(t.id, n++)).join('')}</div>`;
   }).join('');
   const sheet = openSheet(`
     <header class="sheet-head"><button class="link" data-act="close">Annuler</button><h2>Que veux-tu suivre ?</h2><span></span></header>
@@ -355,7 +418,7 @@ function openForm(existing, tpl) {
   let photoRemoved = false;
 
   const catOptions = Object.entries(CATEGORIES)
-    .map(([k, c]) => `<option value="${k}" ${k === it.cat ? 'selected' : ''}>${c.emoji} ${c.label}</option>`).join('');
+    .map(([k, c]) => `<option value="${k}" ${k === it.cat ? 'selected' : ''}>${c.label}</option>`).join('');
   const unitOptions = Object.entries(UNITS)
     .map(([k, l]) => `<option value="${k}" ${k === (it.u || 'm') ? 'selected' : ''}>${l[1]}</option>`).join('');
 
@@ -393,13 +456,13 @@ function openForm(existing, tpl) {
         <div class="photo-box">
           <img id="photo-preview" alt="Photo du document" hidden>
           <div class="photo-actions">
-            <button type="button" class="btn small" data-act="pick-photo">📷 <span id="photo-btn-label">Photo du document</span></button>
+            <button type="button" class="btn small" data-act="pick-photo">${icon('camera')}<span id="photo-btn-label">Photo du document</span></button>
             <button type="button" class="btn small danger" data-act="remove-photo" hidden>Retirer</button>
           </div>
           <input type="file" name="photo" accept="image/*" hidden>
         </div>
       </div>
-      ${t.hint && !existing ? `<p class="hint">💡 ${esc(t.hint)}</p>` : ''}
+      ${t.hint && !existing ? `<p class="hint">${icon('bulb')}<span>${esc(t.hint)}</span></p>` : ''}
       <button type="submit" class="btn primary">${existing ? 'Enregistrer' : 'Ajouter'}</button>
     </form>`, existing ? 'Modifier' : 'Nouvelle échéance');
 
@@ -476,7 +539,7 @@ function openForm(existing, tpl) {
       return;
     }
     if (existing) { openDetail(it.id); toast('Modifications enregistrées'); }
-    else { closeSheet(); toast(`« ${it.title} » ajouté ✓`); }
+    else { closeSheet(); toast(`« ${it.title} » ajouté`, 'check'); }
   }
 
   f.addEventListener('submit', e => { e.preventDefault(); submit(); });
@@ -519,7 +582,7 @@ function openDetail(id) {
   const d = daysUntil(it.due);
   const yearly = annualCost(it);
   const rows = [
-    ['Catégorie', `${cat.emoji} ${cat.label}`],
+    ['Catégorie', cat.label],
     it.start ? [(TPL[it.tpl]?.start) || 'Date de départ', fmtDate(it.start)] : null,
     it.n ? ['Durée', durLabel(it.n, it.u)] : null,
     ['Renouvellement', it.recurring ? 'Automatique' : 'Non'],
@@ -527,12 +590,12 @@ function openDetail(id) {
     yearly && !(it.n === 1 && it.u === 'y') ? ['Coût annuel', MONEY.format(yearly)] : null,
   ].filter(Boolean);
   const canRenew = it.n && it.u;
-  const renewLabel = it.recurring ? "↻ Passer à l'échéance suivante" : "↻ C'est renouvelé";
+  const renewLabel = it.recurring ? "Passer à l'échéance suivante" : "C'est renouvelé";
 
   const sheet = openSheet(`
     <header class="sheet-head"><span></span><h2></h2><button class="link strong" data-act="close">OK</button></header>
     <div class="hero">
-      <div class="ico" style="--c:${cat.color}" aria-hidden="true">${cat.emoji}</div>
+      ${catIcon(it.cat, 'play')}
       <h3>${esc(it.title)}</h3>
       <span class="pill s-${status(d)}">${relLong(it)}</span>
       <p class="date">le ${fmtDate(it.due)}</p>
@@ -540,10 +603,10 @@ function openDetail(id) {
     <div class="group">${rows.map(([k, v]) => `<div class="kv"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join('')}</div>
     ${it.notes ? `<p class="group-label">Notes</p><div class="group"><div class="notes">${esc(it.notes)}</div></div>` : ''}
     ${it.hasPhoto ? `<p class="group-label">Document</p><div class="group"><div class="photo-view"><img id="detail-photo" alt="Photo du document"></div></div>` : ''}
-    <button class="btn primary" data-act="calendar">📅 Me rappeler dans Calendrier</button>
-    ${canRenew ? `<button class="btn" data-act="renew">${renewLabel}</button>` : ''}
-    <button class="btn" data-act="edit">Modifier</button>
-    <button class="btn danger" data-act="delete">Supprimer</button>`, it.title);
+    <button class="btn primary" data-act="calendar">${icon('calendar')}Me rappeler dans Calendrier</button>
+    ${canRenew ? `<button class="btn" data-act="renew">${icon('renew')}${renewLabel}</button>` : ''}
+    <button class="btn" data-act="edit">${icon('edit')}Modifier</button>
+    <button class="btn danger" data-act="delete">${icon('trash')}Supprimer</button>`, it.title);
 
   if (it.hasPhoto) {
     DB.getPhoto(it.id).then(b => {
@@ -569,14 +632,14 @@ function openDetail(id) {
       }
       await saveItem(next);
       openDetail(it.id);
-      toast(`Prochaine échéance : ${fmtDate(next.due)}`);
+      toast(`Prochaine échéance : ${fmtDate(next.due)}`, 'check');
     } else if (act === 'edit') {
       openForm(it);
     } else if (act === 'delete') {
-      if (confirm(`Supprimer « ${it.title} » ?`)) {
+      if (await askConfirm(`« ${it.title} » sera supprimé définitivement.`, 'Supprimer')) {
         await removeItem(it.id);
         closeSheet();
-        toast('Supprimé');
+        toast('Supprimé', 'trash');
       }
     }
   });
@@ -600,9 +663,8 @@ function icsEvent(it) {
   const next = new Date(day); next.setDate(day.getDate() + 1);
   const ymd = x => toISO(x).replace(/-/g, '');
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-  const cat = CATEGORIES[it.cat] || CATEGORIES.autre;
   const left = daysUntil(it.due);
-  const summary = `${cat.emoji} ${it.title} — ${it.recurring ? 'renouvellement' : 'expiration'}`;
+  const summary = `${it.title} — ${it.recurring ? 'renouvellement' : 'expiration'}`;
   const desc = [
     it.recurring ? 'Renouvellement prévu ce jour.' : 'Expire ce jour.',
     it.price ? `Montant : ${priceLabel(it)}` : '',
@@ -679,7 +741,7 @@ async function exportBackup() {
   }
   const data = { app: 'echeance', version: 1, exportedAt: new Date().toISOString(), items: state.items, photos };
   const ok = await saveFile(new Blob([JSON.stringify(data)], { type: 'application/json' }), `echeance-sauvegarde-${todayISO()}.json`);
-  if (ok) { lsSet('lastBackup', todayISO()); toast('Sauvegarde exportée ✓'); }
+  if (ok) { lsSet('lastBackup', todayISO()); toast('Sauvegarde exportée', 'check'); }
 }
 
 function sanitizeItem(x) {
@@ -725,9 +787,10 @@ async function importBackup(file) {
     count++;
   }
   await loadItems();
-  render();
+  render({ animate: true });
   closeSheet();
-  toast(count ? `${count} échéance${count > 1 ? 's' : ''} importée${count > 1 ? 's' : ''} ✓` : 'Aucune échéance trouvée');
+  if (count) toast(`${count} échéance${count > 1 ? 's' : ''} importée${count > 1 ? 's' : ''}`, 'check');
+  else toast('Aucune échéance trouvée');
 }
 
 /* ---------- Réglages ---------- */
@@ -740,14 +803,14 @@ function openSettings() {
     <header class="sheet-head"><span></span><h2>Réglages</h2><button class="link strong" data-act="close">OK</button></header>
 
     <p class="group-label">Rappels</p>
-    <button class="btn" data-act="cal-all" ${upcoming.length ? '' : 'disabled'}>📅 Tout ajouter au Calendrier (${upcoming.length})</button>
+    <button class="btn" data-act="cal-all" ${upcoming.length ? '' : 'disabled'}>${icon('calendar')}Tout ajouter au Calendrier (${upcoming.length})</button>
     <p class="group-note" style="margin-top:-4px">Ton iPhone te préviendra 30 jours, 7 jours et la veille de chaque échéance, même si l'app est fermée.</p>
-    ${badgeSupported ? `<button class="btn" data-act="badge" ${badgeOn ? 'disabled' : ''}>${badgeOn ? '✓ Pastille activée sur l\'icône' : '🔴 Afficher une pastille sur l\'icône'}</button>
+    ${badgeSupported ? `<button class="btn" data-act="badge" ${badgeOn ? 'disabled' : ''}>${badgeOn ? `${icon('check')}Pastille activée sur l'icône` : `${icon('bell')}Afficher une pastille sur l'icône`}</button>
     <p class="group-note" style="margin-top:-4px">Le nombre d'échéances des 7 prochains jours s'affiche sur l'icône de l'app.</p>` : ''}
 
     <p class="group-label">Sauvegarde</p>
-    <button class="btn" data-act="export" ${state.items.length ? '' : 'disabled'}>⬆️ Exporter mes données</button>
-    <button class="btn" data-act="import">⬇️ Importer une sauvegarde</button>
+    <button class="btn" data-act="export" ${state.items.length ? '' : 'disabled'}>${icon('upload')}Exporter mes données</button>
+    <button class="btn" data-act="import">${icon('download')}Importer une sauvegarde</button>
     <input type="file" id="import-file" accept="application/json,.json" hidden>
     <p class="group-note" style="margin-top:-4px">${lastBackup ? `Dernière sauvegarde : ${fmtDate(lastBackup)}.` : 'Aucune sauvegarde pour l\'instant.'} Enregistre-la dans Fichiers ou iCloud Drive pour la retrouver sur un nouveau téléphone.</p>
 
@@ -760,9 +823,9 @@ function openSettings() {
     <p class="group-note">Installée, l'app marche hors ligne et tes données sont mieux protégées.</p>` : ''}
 
     <p class="group-label">Confidentialité</p>
-    <div class="group"><div class="notes">🔒 Tes données restent uniquement sur cet appareil. Pas de compte, pas de serveur, pas de pub, pas de pistage.</div></div>
-    <button class="btn danger" data-act="wipe" ${state.items.length ? '' : 'disabled'}>Tout effacer</button>
-    <p class="about">Échéance · version 1.0</p>`, 'Réglages');
+    <div class="group"><div class="notes with-icon">${icon('lock')}<span>Tes données restent uniquement sur cet appareil. Pas de compte, pas de serveur, pas de pub, pas de pistage.</span></div></div>
+    <button class="btn danger" data-act="wipe" ${state.items.length ? '' : 'disabled'}>${icon('trash')}Tout effacer</button>
+    <p class="about">Échéance · version 1.1</p>`, 'Réglages');
 
   const fileInput = $('#import-file', sheet);
   fileInput.addEventListener('change', () => { const f = fileInput.files && fileInput.files[0]; if (f) importBackup(f); fileInput.value = ''; });
@@ -774,13 +837,13 @@ function openSettings() {
     else if (act === 'import') fileInput.click();
     else if (act === 'badge') {
       const p = await Notification.requestPermission().catch(() => 'denied');
-      if (p === 'granted') { updateBadge(); toast('Pastille activée ✓'); openSettings(); }
+      if (p === 'granted') { updateBadge(); toast('Pastille activée', 'check'); openSettings(); }
       else toast(IS_IOS && !IS_STANDALONE ? "Installe d'abord l'app sur l'écran d'accueil" : 'Autorisation refusée');
     } else if (act === 'wipe') {
-      if (confirm('Effacer toutes tes échéances et photos ? Cette action est définitive.')) {
+      if (await askConfirm('Toutes tes échéances et photos seront effacées. Cette action est définitive.', 'Tout effacer')) {
         await DB.clear();
         state.items = [];
-        render();
+        render({ animate: true });
         closeSheet();
         toast('Toutes les données ont été effacées');
       }
@@ -802,12 +865,38 @@ function renderInstallBanner() {
 
 /* ---------- Toast ---------- */
 let toastTimer = null;
-function toast(msg) {
+function toast(msg, ico) {
   const el = $('#toast');
-  el.textContent = msg;
+  el.classList.remove('show');
+  void el.offsetWidth; // relance l'animation si un toast est déjà affiché
+  el.innerHTML = (ico ? icon(ico, ico === 'check' ? 'draw' : '') : '') + `<span>${esc(msg)}</span>`;
   el.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+/* ---------- Confirmation (feuille d'action façon iOS) ---------- */
+function askConfirm(message, actionLabel) {
+  return new Promise(resolve => {
+    const wrap = document.createElement('div');
+    wrap.className = 'confirm';
+    wrap.innerHTML = `
+      <div class="confirm-backdrop"></div>
+      <div class="confirm-box" role="alertdialog" aria-modal="true" aria-label="${esc(actionLabel)}">
+        <div class="confirm-card"><p>${esc(message)}</p><button class="confirm-danger">${esc(actionLabel)}</button></div>
+        <button class="confirm-cancel">Annuler</button>
+      </div>`;
+    document.body.appendChild(wrap);
+    requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add('show')));
+    const done = v => {
+      wrap.classList.remove('show');
+      setTimeout(() => wrap.remove(), 300);
+      resolve(v);
+    };
+    $('.confirm-danger', wrap).addEventListener('click', () => done(true));
+    $('.confirm-cancel', wrap).addEventListener('click', () => done(false));
+    $('.confirm-backdrop', wrap).addEventListener('click', () => done(false));
+  });
 }
 
 /* ---------- Évènements globaux ---------- */
@@ -826,9 +915,10 @@ $('#list').addEventListener('click', e => {
 $('#chips').addEventListener('click', e => {
   const c = e.target.closest('[data-cat]');
   if (!c) return;
+  if (state.filter === c.dataset.cat) return;
   state.filter = c.dataset.cat;
   renderChips();
-  renderList();
+  renderList(true);
 });
 $('#search').addEventListener('input', e => { state.query = e.target.value; renderList(); });
 
@@ -846,7 +936,7 @@ document.addEventListener('visibilitychange', () => {
   } catch {
     toast("Le stockage est indisponible (navigation privée ?)");
   }
-  render();
+  render({ animate: true });
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     navigator.serviceWorker.register('sw.js').catch(() => {});

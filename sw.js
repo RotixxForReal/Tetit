@@ -1,5 +1,5 @@
 // Service worker : l'app fonctionne entièrement hors ligne.
-const CACHE = 'echeance-v1';
+const CACHE = 'echeance-v2';
 const ASSETS = [
   './',
   './index.html',
